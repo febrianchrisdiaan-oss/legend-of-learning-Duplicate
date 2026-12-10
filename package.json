@@ -8,7 +8,7 @@
     "dev:client": "npm run dev --prefix client",
     "dev:server": "npm run dev --prefix server",
     "build": "npm run build:client && npm run build:server",
-    "build:client": "npm run build --prefix client",
+    "build:client": "node node_modules/typescript/bin/tsc --project client/tsconfig.json && node node_modules/vite/bin/vite.js build client",
     "build:server": "npm run build --prefix server",
     "start": "npm start --prefix server"
   },
