@@ -1,6 +1,7 @@
 // client/src/services/authBridge.ts
 import { supabase } from "../lib/supabase";
 import type { Profile } from "../lib/supabase";
+import type { User } from "@supabase/supabase-js";
 
 export async function ensureAuthenticated(): Promise<Profile> {
   // 1. Cek apakah ada token di URL fragment (baru balik dari Auth)
@@ -8,20 +9,26 @@ export async function ensureAuthenticated(): Promise<Profile> {
   const params = new URLSearchParams(hash);
   const accessToken = params.get("access_token");
   const refreshToken = params.get("refresh_token");
+  let user: User | null = null;
 
   if (accessToken && refreshToken) {
-    const { error } = await supabase.auth.setSession({
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    const { data, error } = await supabase.auth.setSession({
       access_token: accessToken,
       refresh_token: refreshToken,
     });
     if (error) throw error;
 
-    // bersihkan token dari address bar
-    window.history.replaceState({}, document.title, window.location.pathname);
+    user = data.user;
   }
 
   // 2. Cek session yang sudah ada (baik baru di-set atau sudah ada sebelumnya)
-  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    const { data, error } = await supabase.auth.getUser();
+    if (error) throw error;
+    user = data.user;
+  }
 
   if (!user) {
     // 3. Belum login sama sekali → redirect ke website Auth
