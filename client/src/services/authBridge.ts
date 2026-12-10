@@ -25,7 +25,9 @@ export async function ensureAuthenticated(): Promise<Profile> {
 
   if (!user) {
     // 3. Belum login sama sekali → redirect ke website Auth
-    const authUrl = import.meta.env.VITE_AUTH_URL;
+    const authUrl = (
+      import.meta.env.VITE_AUTH_URL || "https://legend-of-learning-auth.vercel.app"
+    ).replace(/\/+$/, "");
     const redirectTo = encodeURIComponent(window.location.origin);
     window.location.href = `${authUrl}/login?redirect_to=${redirectTo}`;
     // redirect berjalan, hentikan eksekusi lebih lanjut
