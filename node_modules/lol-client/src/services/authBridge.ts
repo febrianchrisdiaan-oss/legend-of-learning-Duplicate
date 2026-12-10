@@ -26,7 +26,7 @@ export async function ensureAuthenticated(): Promise<Profile> {
   // 2. Cek session yang sudah ada (baik baru di-set atau sudah ada sebelumnya)
   if (!user) {
     const { data, error } = await supabase.auth.getUser();
-    if (error) throw error;
+    if (error && error.name !== "AuthSessionMissingError") throw error;
     user = data.user;
   }
 

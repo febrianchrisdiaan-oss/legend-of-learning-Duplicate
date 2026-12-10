@@ -607,6 +607,7 @@
   <script>
     function enforceLandscape() {
       const warning = document.getElementById('landscape-warning');
+      if (!warning) return;
       const portraitPhone = window.innerHeight > window.innerWidth && window.innerWidth < 900;
       warning.classList.toggle('hidden', !portraitPhone);
       warning.classList.toggle('flex', portraitPhone);
@@ -615,12 +616,13 @@
     window.addEventListener('orientationchange', enforceLandscape);
     window.addEventListener('DOMContentLoaded', enforceLandscape);
 
-    document.getElementById('global-fullscreen-btn').addEventListener('click', () => {
+    document.getElementById('global-fullscreen-btn')?.addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.();
     });
     document.addEventListener('fullscreenchange', () => {
-      document.getElementById('global-fullscreen-icon').textContent = document.fullscreenElement ? 'fullscreen_exit' : 'fullscreen';
+      const icon = document.getElementById('global-fullscreen-icon');
+      if (icon) icon.textContent = document.fullscreenElement ? 'fullscreen_exit' : 'fullscreen';
     });
 
     // ==============================================================
@@ -646,10 +648,10 @@
       const savedSfx = localStorage.getItem("zigma_sfx_vol") ?? "0.5";
 
       if (selectTheme) selectTheme.value = savedTheme;
-      rangeBgm.value = (parseFloat(savedBgm) * 100).toString();
-      rangeSfx.value = (parseFloat(savedSfx) * 100).toString();
-      valBgm.textContent = `${rangeBgm.value}%`;
-      valSfx.textContent = `${rangeSfx.value}%`;
+      if (rangeBgm) rangeBgm.value = (parseFloat(savedBgm) * 100).toString();
+      if (rangeSfx) rangeSfx.value = (parseFloat(savedSfx) * 100).toString();
+      if (valBgm && rangeBgm) valBgm.textContent = `${rangeBgm.value}%`;
+      if (valSfx && rangeSfx) valSfx.textContent = `${rangeSfx.value}%`;
 
       if (lobbyBgm) lobbyBgm.volume = parseFloat(savedBgm);
 
@@ -679,6 +681,7 @@
       });
 
       function toggleSettingsModal() {
+        if (!settingsModal) return;
         if (settingsModal.classList.contains("hidden")) {
           settingsModal.classList.remove("hidden");
         } else {
@@ -705,16 +708,16 @@
         }
       });
 
-      rangeBgm.addEventListener("input", () => {
+      rangeBgm?.addEventListener("input", () => {
         const vol = parseInt(rangeBgm.value) / 100;
-        valBgm.textContent = `${rangeBgm.value}%`;
+        if (valBgm) valBgm.textContent = `${rangeBgm.value}%`;
         if (lobbyBgm) lobbyBgm.volume = vol;
         localStorage.setItem("zigma_bgm_vol", vol.toString());
       });
 
-      rangeSfx.addEventListener("input", () => {
+      rangeSfx?.addEventListener("input", () => {
         const vol = parseInt(rangeSfx.value) / 100;
-        valSfx.textContent = `${rangeSfx.value}%`;
+        if (valSfx) valSfx.textContent = `${rangeSfx.value}%`;
         localStorage.setItem("zigma_sfx_vol", vol.toString());
       });
 
