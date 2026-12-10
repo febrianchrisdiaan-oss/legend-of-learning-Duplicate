@@ -812,8 +812,8 @@ export class GameScene extends Phaser.Scene {
       const msg = data.timedOut
         ? "Waktu habis! Serang lagi dari awal."
         : data.correct
-        ? (data.enemyDefeated ? "Musuh kalah! 🎉" : `Kena! HP musuh ${data.enemyHp}/${data.enemyMaxHp}`)
-        : "Salah! HP & skor berkurang. Serang lagi dari awal.";
+        ? (data.enemyDefeated ? "Musuh kalah!" : `Kena! ${data.enemyHp}/${data.enemyMaxHp}`)
+        : "Salah!";
       this.showToast(msg, data.correct);
       this.updateLiveLeaderboard();
     });

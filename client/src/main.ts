@@ -420,7 +420,13 @@ function initQuestionBankLogic() {
 
 async function main(): Promise<void> {
   const profile = await ensureAuthenticated();
-  const client = new Client(import.meta.env.VITE_SERVER_URL ?? "ws://localhost:2567");
+  const serverUrl =
+    import.meta.env.VITE_SERVER_URL ||
+    (import.meta.env.DEV ? "ws://localhost:2567" : undefined);
+  if (!serverUrl) {
+    throw new Error("VITE_SERVER_URL harus diatur ke URL WebSocket server game.");
+  }
+  const client = new Client(serverUrl);
 
   initProfileSystem(supabase);
   setupAudioSettings();
