@@ -548,9 +548,13 @@ async function main(): Promise<void> {
         showLeaderboard(data.rankings);
       });
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      alert("Gagal membuat sesi: " + err.message);
+      const errorMessage =
+        err instanceof Error && err.message
+          ? err.message
+          : "Tidak dapat menghubungi server game. Periksa VITE_SERVER_URL dan status server.";
+      alert(`Gagal membuat sesi: ${errorMessage}`);
       btnCreate.disabled = false;
       btnCreate.textContent = "Buat Sesi";
     }
